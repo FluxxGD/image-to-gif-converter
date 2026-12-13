@@ -17,12 +17,13 @@ elif sof == "f":
     pregifs = os.listdir(input_folder)
     os.makedirs("output_gifs", exist_ok=True)
     for infolderstuff in pregifs:
-        if infolderstuff.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
+        try:
             fullpath = os.path.join(input_folder, infolderstuff)
             print(fullpath)
             name, filetype = os.path.splitext(infolderstuff)
             donegifs = Image.open(fullpath)
             donegifs.save(f"output_gifs/{name}.gif", duration=1000, loop=0)
             print("done")
-        else:
+        except (OSError, ValueError):
             print(f"Skipping {infolderstuff} as it is not a valid image file.")
+
